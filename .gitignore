@@ -1,0 +1,8 @@
+/_template_extraido/
+/app/vendor/
+/app/.env
+/app/storage/*.key
+/app/public/uploads/*
+!/app/public/uploads/.htaccess
+!/app/public/uploads/.gitignore
+/_backup/

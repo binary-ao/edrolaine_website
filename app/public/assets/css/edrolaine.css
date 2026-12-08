@@ -1,0 +1,478 @@
+/* ==========================================================================
+   EDROLAINE — camada de marca sobre o template Trucker
+   --------------------------------------------------------------------------
+   O CSS do template (trucker-edrolaine.css) é o style.css original do Trucker,
+   gerado por scripts/build-theme.php com as cores e as fontes convertidas em
+   variáveis --ed-*. Este ficheiro define essas variáveis e acrescenta APENAS
+   o que o template não tem (acessibilidade, hero com vários slides, mensagens
+   de formulário, anexos, botão de WhatsApp). Não redefine componentes do tema.
+   ========================================================================== */
+
+/* Tipografia original do template (Jost + DM Sans), servida localmente — licença OFL */
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/jost-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/jost-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/jost-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/jost-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/dm-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/dm-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/dm-sans-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  /* Identidade EDROLAINE (cores do logótipo) */
+  --ed-primary: #018EC6;          /* azul — substitui o verde-azulado #2A9D8F do Trucker */
+  --ed-primary-dark: #0A6E99;
+  --ed-primary-rgb: 1, 142, 198;
+  --ed-primary-soft: #8CCBE5;
+  --ed-accent: #CF0606;           /* vermelho — cor secundária de destaque */
+  --ed-accent-light: #F00808;
+  --ed-accent-dark: #9B0506;
+  --ed-accent-rgb: 207, 6, 6;
+  --ed-accent-gradient: linear-gradient(135deg, #F00808 0%, #CF0606 55%, #9B0506 100%);
+  --ed-white: #FFFFFF;
+
+  /* Papéis das cores na interface: mudar aqui altera todo o site.
+     O azul domina (fundos de botões, ícones, formulários); o vermelho só acentua. */
+  --ed-cta-bg: var(--ed-primary);            /* fundo dos botões */
+  --ed-cta-hover: var(--ed-accent);          /* hover dos botões */
+  --ed-cta-highlight: var(--ed-accent);      /* botão de destaque do cabeçalho */
+  --ed-link-hover: var(--ed-accent);         /* hover de links */
+  --ed-title-accent: var(--ed-accent);       /* detalhe dos títulos de secção */
+  --ed-line: var(--ed-accent);               /* linhas e separadores */
+  --ed-card-accent: var(--ed-accent);        /* ícones e decoração dos cartões */
+  --ed-indicator: var(--ed-accent);          /* números e indicadores dos sliders */
+  --ed-nav-active: var(--ed-accent);         /* item activo da navegação */
+  --ed-footer-accent: var(--ed-accent);      /* detalhes do rodapé */
+  --ed-dark: #1A1D26;             /* grafite — substitui o azul-petróleo #062E39 */
+  --ed-dark-rgb: 26, 29, 38;
+  --ed-darkest: #11131A;
+  --ed-body: #616161;
+  --ed-surface: #F4F7FA;
+  --ed-border: #CCEBF6;
+  /* Tipografia do template */
+  --ed-font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --ed-font-heading: "Jost", "DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+/* ---------- Acessibilidade ---------- */
+.ed-skip { position: absolute; left: 12px; top: -80px; z-index: 100000; background: var(--ed-dark); color: #fff; padding: 10px 16px; border-radius: 4px; }
+.ed-skip:focus { top: 12px; color: #fff; }
+:focus-visible { outline: 3px solid rgba(var(--ed-primary-rgb), .6); outline-offset: 2px; }
+main:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .wow, [class*="img-custom-anim"] { visibility: visible !important; animation: none !important; opacity: 1 !important; clip-path: none !important; transform: none !important; }
+}
+
+/* Botões do cabeçalho: o template usa <a href="javascript:void(0)">; aqui são <button> */
+.trucker__search-icon, .trucker__mobile-menu-bar, .scroll-up { cursor: pointer; }
+button.trucker__search-icon, button.trucker__mobile-menu-bar { background: none; border: 0; padding: 0; line-height: 1; }
+
+/* Item activo do menu (o template não tem estado activo) */
+.trucker__header-area-home-1 .trucker__menu > li.ed-current > a { color: var(--ed-primary); }  /* traço vermelho: ver «Identidade» no fim */
+
+/* Logótipo (PNG horizontal no lugar do SVG do template) */
+.trucker__header-area-home-1 .trucker__logo img { width: auto; max-height: 46px; }
+.trucker__header-area-home-1 .trucker__logo, .trucker__header-area-home-1 .trucker__header-menu-right { flex-shrink: 0; }
+
+/* Menu principal: rótulos em português são mais longos do que os do template; evita quebras de linha */
+.trucker__header-area-home-1 .trucker__menu > li > a, .trucker__header-area-home-1 .trucker__header-btn a { white-space: nowrap; }
+@media (max-width: 1399px) { .trucker__header-area-home-1 .trucker__header-menu .trucker__menu-wrapper .trucker__menu__inner .trucker__menu { gap: 36px; } }
+@media (max-width: 1299px) { .trucker__header-area-home-1 .trucker__header-menu .trucker__menu-wrapper .trucker__menu__inner .trucker__menu { gap: 26px; } }
+@media (max-width: 1199px) { .trucker__header-area-home-1 .trucker__header-menu .trucker__menu-wrapper .trucker__menu__inner .trucker__menu { gap: 18px; } .trucker__header-area-home-1 .trucker__header-menu .trucker__menu-wrapper .trucker__header-menu-right { gap: 20px; } }
+
+/* Rodapé: nomes de serviços longos ocupam várias linhas; mantém a altura de linha do template numa só linha */
+.trucker__footer-area-home-2 .trucker__footer-wrapper .trucker__footer-menu-wrapper { gap: 24px; }
+.trucker__footer-area-home-2 .trucker__footer-wrapper .trucker__footer-menu-wrapper .trucker__footer-menu-list li a { display: flex; align-items: flex-start; line-height: 24px; padding: 11px 0; }
+.trucker__footer-area-home-2 .trucker__footer-wrapper .trucker__footer-menu-wrapper .trucker__footer-menu-list li a svg { flex-shrink: 0; margin-top: 7px; margin-right: 6px; }
+.trucker__footer-area-home-2 .trucker__footer-menu-title { white-space: nowrap; }
+.trucker__mobile-menu .trucker__logo img { width: auto; max-height: 38px; }
+.trucker__footer-area-home-2 .trucker__footer-logo img { width: auto; max-height: 48px; }
+.trucker__loader_logo img { width: 100%; height: auto; }
+
+/* ---------- Hero (Home 1) com vários slides geridos no CMS ---------- */
+.ed-hero-slides { position: absolute; inset: 0; z-index: -2; overflow: hidden; } /* por baixo da película escura do template (::before, z-index -1) */
+.ed-hero-slides__bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.2s ease, transform 7s ease; transform: scale(1.04); }
+.ed-hero-slides__bg.is-active { opacity: 1; transform: scale(1); }
+.ed-hero-text.swiper { position: absolute; inset: 0; z-index: 1; }
+.ed-hero-text .swiper-wrapper, .ed-hero-text .swiper-slide { height: 100%; }
+.trucker__hero-area .trucker__hero-features-wrapper { z-index: 2; }
+/* Nomes das áreas em português são mais longos do que os do template: permitem duas linhas */
+.trucker__hero-area .trucker__hero-features-wrapper .trucker__hero-features-item .trucker__hero-features-item-name { white-space: normal; max-width: 170px; margin-left: auto; margin-right: auto; line-height: 1.25; }
+.trucker__hero-area .trucker__hero-text-content .trucker__btn-style-1 { display: inline-block; margin-top: 34px; }
+.trucker__hero-area .trucker__hero-text-content { top: 46%; }
+.trucker__hero-area .trucker__hero-text-content .trucker__hero-title { max-width: 1080px; margin-left: auto; margin-right: auto; }
+.ed-hero-dots { position: absolute; left: 50%; transform: translateX(-50%); bottom: 300px; display: flex; gap: 10px; z-index: 3; }
+@media (max-width: 1099px) { .ed-hero-dots { bottom: auto; top: 140px; } }
+.ed-hero-dots button { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; background: transparent; padding: 0; transition: background-color .3s ease; }
+.ed-hero-dots button[aria-current="true"] { background: #fff; }
+.trucker__hero-features-item a { display: contents; color: inherit; }
+.trucker__hero-features-item .ed-hero-feature-icon { font-size: 46px; color: #fff; line-height: 1; height: 60px; display: flex; align-items: center; justify-content: center; }
+
+/* Ícones Font Awesome nos lugares onde o template usa imagens/SVG de demonstração */
+.ed-fa-icon { color: var(--ed-primary); line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+.trucker__transport-system-icon .ed-fa-icon, .trucker__booking-system-tab-btn-icon .ed-fa-icon { color: #fff; font-size: 26px; }
+.trucker__booking-system-tab-btn-icon .ed-fa-icon { font-size: 20px; }
+.trucker__feature-icon .ed-fa-icon { font-size: 44px; width: 70px; height: 70px; }
+.trucker__work-system-icon-box .ed-fa-icon { font-size: 44px; }
+
+/* Imagens ilustrativas: identificação discreta (nunca apresentadas como trabalho executado) */
+.ed-illustrative { position: relative; }
+.ed-illustrative-tag { position: absolute; left: 12px; bottom: 12px; z-index: 3; background: rgba(var(--ed-dark-rgb), .78); color: #fff; font-size: 12px; line-height: 1; padding: 6px 9px; border-radius: 3px; letter-spacing: .02em; pointer-events: none; }
+
+/* Faixa de marcas: clientes sem logótipo aparecem em texto */
+.ed-brand-name { font-family: var(--ed-font-heading); font-weight: 600; font-size: 18px; line-height: 1.3; color: var(--ed-dark); text-align: center; display: flex; align-items: center; justify-content: center; min-height: 80px; padding: 0 10px; }
+
+/* ---------- Formulários (mensagens e elementos que o template não prevê) ---------- */
+.ed-hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.ed-alert { display: flex; gap: 14px; align-items: flex-start; padding: 16px 20px; border-radius: 6px; margin-bottom: 22px; font-size: 16px; text-align: left; }
+.ed-alert > i { font-size: 22px; margin-top: 1px; }
+.ed-alert--success { background: #ECF8F1; border: 1px solid #A8DDBF; color: #135C35; }
+.ed-alert--error { background: #FDEEEE; border: 1px solid #F2B5B5; color: #8A1010; }
+.ed-alert:focus { outline: none; box-shadow: 0 0 0 3px rgba(var(--ed-primary-rgb), .25); }
+.ed-alert ul { margin: 6px 0 0; padding-left: 18px; }
+.ed-field-error { display: block; margin-top: 6px; font-size: 14px; color: var(--ed-accent); font-weight: 500; text-align: left; }
+.ed-on-dark .ed-field-error { color: #FFB4B4; }
+.has-error > input, .has-error > textarea, .has-error .nice-select { border-color: var(--ed-accent) !important; }
+.ed-req { color: var(--ed-accent); }
+.ed-consent { display: flex; gap: 12px; align-items: flex-start; margin: 4px 0 26px; font-size: 15px; text-align: left; flex-wrap: wrap; }
+.ed-consent input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--ed-primary); flex: 0 0 20px; }
+.ed-consent label { flex: 1; min-width: 0; }
+.ed-consent .ed-field-error { flex-basis: 100%; padding-left: 32px; margin-top: 0; }
+.ed-on-dark .ed-consent { color: #fff; }
+.ed-on-dark .ed-consent a { color: #fff; text-decoration: underline; }
+.ed-upload { margin-bottom: 26px; text-align: left; }
+.ed-upload input[type=file] { border: 2px dashed var(--ed-border); border-radius: 6px; padding: 18px; width: 100%; font-size: 15px; cursor: pointer; background: #fff; }
+.ed-upload input[type=file]::file-selector-button { border: 0; background: var(--ed-dark); color: #fff; padding: 9px 16px; border-radius: 4px; margin-right: 14px; cursor: pointer; }
+.ed-upload__help { display: block; margin-top: 6px; font-size: 14px; color: var(--ed-body); }
+.ed-upload__list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+.ed-upload__list li { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ed-dark); }
+.ed-upload__list li.is-invalid { color: var(--ed-accent); }
+button.trucker__btn-style-1[disabled] { opacity: .75; cursor: progress; }
+/* Área de texto no formulário de pedidos da homepage (o template só tem campos de linha única) */
+.trucker__booking-form-full-width-input-field textarea { width: 100%; min-height: 110px; resize: vertical; }
+/* Um único seletor (Serviço) ocupa a linha inteira */
+.trucker__booking-system-area .trucker__booking-system-wrapper .trucker__booking-form .trucker__booking-select-box-wrapper .trucker__booking-select-box-item:only-child { width: 100% !important; }
+.trucker__booking-select-box-item .nice-select { width: 100%; }
+.trucker__booking-select-box-item .nice-select .current { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 18px; }
+.trucker__booking-select-box-wrapper { margin-bottom: 20px; }
+
+/* Rodapé: caixa de concordância (o template usa uma <div> decorativa; aqui é uma caixa real) */
+.trucker__agreement-container { cursor: pointer; }
+.trucker__agreement-container .trucker__text a { color: inherit; text-decoration: underline; }
+
+/* Botão de WhatsApp */
+.ed-whatsapp { position: fixed; left: 22px; bottom: 22px; z-index: 998; width: 54px; height: 54px; border-radius: 50%; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); transition: transform .2s ease; }
+.ed-whatsapp:hover, .ed-whatsapp:focus-visible { color: #fff; transform: translateY(-3px); }
+@media (max-width: 767px) { .ed-whatsapp { width: 48px; height: 48px; font-size: 25px; left: 14px; bottom: 14px; } }
+
+/* Indicadores circulares: a cor do template (#2A9D8F) está fixa no script.js; a animação é feita em edrolaine.js */
+.trucker__circular-progress { background: conic-gradient(var(--ed-primary) calc(var(--ed-deg, 0) * 1deg), #E1E1E1 0deg) !important; }
+
+/* Fotografias da biblioteca nas molduras do template: mantêm as proporções das imagens originais */
+.ed-cover-img { object-fit: cover; max-width: 100%; }
+.ed-cover-img--transport { width: 416px; height: 430px; }
+.ed-illustrative-tag--top { top: 12px; bottom: auto; }
+
+/* Áreas de actuação: o texto do template é curto e com <br>; aqui limita-se a largura
+   para o texto caber no cartão recortado e o ícone ficar na posição original */
+.trucker__transport-system-home-1 .trucker__transport-system-inner .trucker__transport-system-item .trucker__transport-system-item-text-box .trucker__transport-system-item-text-info { width: 290px; }
+@media (max-width: 439px) { .trucker__transport-system-home-1 .trucker__transport-system-inner .trucker__transport-system-item .trucker__transport-system-item-text-box .trucker__transport-system-item-text-info { width: calc(100% - 52px); } }
+
+/* Faixa de contacto: película escura para o texto branco ser legível sobre fotografias claras */
+.trucker__counter-area-home-1 .trucker__banner-counter-home-1-wrapper::before { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgba(var(--ed-dark-rgb), .88) 0%, rgba(var(--ed-dark-rgb), .6) 55%, rgba(var(--ed-dark-rgb), .25) 100%); pointer-events: none; }
+.trucker__counter-area-home-1 .trucker__banner-counter-home-1-wrapper > .trucker__container { position: relative; z-index: 1; }
+.ed-cover-img--team { width: 353px; max-width: 100%; height: 370px; }
+.ed-cover-img--delivery { width: 100%; height: auto; aspect-ratio: 944 / 1176; }
+.ed-cover-img--faq { width: 100%; height: auto; aspect-ratio: 1920 / 1720; }
+.ed-cover-img--price { width: 380px; height: 156px; }
+.ed-cover-img--client { width: 60px; height: 61px; border-radius: 50%; }
+figure.trucker__testimonial-item, .trucker__testimonial-item blockquote { margin: 0; }
+.ed-cover-img--blog { width: 426px; height: 264px; }
+.ed-cover-img--blog-big { width: 100%; height: auto; aspect-ratio: 410 / 261; }
+.ed-brand-logo { max-height: 80px; width: auto; margin: 0 auto; }
+
+/* Mapa: colunas com números de linhas diferentes alinham pelo topo */
+.trucker__map-area-home-1 .trucker__map-wrapper .trucker__office-location-text-wrapper .trucker__office-location-text-inner { align-items: flex-start; }
+
+/* Hero em ecrãs pequenos: os nomes dos serviços são longos; reduz-se a caixa de serviços
+   para não cobrir o título (o template usa nomes de uma palavra) */
+@media (max-width: 767px) {
+  .trucker__hero-area .trucker__hero-features-wrapper { padding: 26px 18px; row-gap: 16px; column-gap: 14px; bottom: 40px; width: calc(100% - 40px); }
+  .trucker__hero-area .trucker__hero-features-wrapper .trucker__hero-features-item .trucker__hero-features-item-name { font-size: 15px; line-height: 1.3; margin-top: 8px; }
+  .trucker__hero-features-item .ed-hero-feature-icon { font-size: 30px; height: 36px; }
+}
+@media (max-width: 575px) {
+  .trucker__hero-area .trucker__hero-text-content { top: 30%; }
+}
+
+/* Sobre nós: secção missão e visão (skill-area-home-2) com fotografias do CMS */
+.trucker__skill-bar-top-img, .trucker__skill-bar-bottom-img { position: relative; }
+.ed-cover-img--skill { width: 870px; max-width: 100%; height: 400px; }
+.trucker__skill-bar-sub-title p + p { margin-top: 14px; }
+.ed-cover-img--client-lg { width: 64px; height: 64px; border-radius: 50%; }
+.trucker__testimonial-item { margin: 0; }
+.trucker__testimonial-item blockquote { margin: 0; }
+
+/* ==========================================================================
+   Páginas interiores (estruturas do template: service, service-details, blog-standard, contact, 404)
+   Só o que o template não prevê para conteúdo real vindo do CMS.
+   ========================================================================== */
+.ed-link-inherit { color: inherit; transition: color .3s ease; }
+.ed-link-inherit:hover, .ed-link-inherit:focus-visible { color: var(--ed-primary); }
+.ed-mt-0 { margin-top: 0 !important; }
+.ed-mt-20 { margin-top: 20px; display: inline-block; }
+.ed-section-intro { max-width: 760px; margin: 20px auto 0; text-align: center; line-height: 1.6; }
+.ed-section-actions { text-align: center; margin-top: 60px; }
+.ed-section-actions--left { text-align: left; margin-top: 28px; }
+.ed-empty { text-align: center; margin-top: 50px; }
+.trucker__breadcrumb-title { max-width: 1100px; margin-left: auto; margin-right: auto; line-height: 1.15; }
+@media (max-width: 991px) { .trucker__hero-area.trucker__breadcrumb-area .trucker__breadcrumb-title { font-size: 44px; } }
+@media (max-width: 575px) { .trucker__hero-area.trucker__breadcrumb-area .trucker__breadcrumb-title { font-size: 32px; } }
+.trucker__hero-area.trucker__breadcrumb-area .trucker__breadcrumb-wrapper { width: calc(100% - 40px); }
+.trucker__breadcrumb-menu { flex-wrap: wrap; justify-content: center; }
+
+/* Texto rico (CMS) */
+.ed-prose { line-height: 1.75; margin-top: 18px; }
+.ed-prose > * + * { margin-top: 16px; }
+.ed-prose h2, .ed-prose h3, .ed-prose h4 { color: var(--ed-dark); font-family: var(--ed-font-heading); font-weight: 600; margin-top: 30px; line-height: 1.3; }
+.ed-prose h2 { font-size: 28px; } .ed-prose h3 { font-size: 23px; } .ed-prose h4 { font-size: 19px; }
+.ed-prose ul, .ed-prose ol { padding-left: 22px; }
+.ed-prose li + li { margin-top: 6px; }
+.ed-prose a { color: var(--ed-primary); text-decoration: underline; }
+.ed-prose blockquote { border-left: 3px solid var(--ed-primary); padding: 6px 0 6px 18px; color: var(--ed-dark); font-style: italic; }
+.ed-prose--center { max-width: 860px; margin: 50px auto 0; text-align: center; }
+.ed-updated { margin-top: 34px; padding-top: 18px; border-top: 1px solid #E3E3E3; }
+.ed-illustrative-note { font-size: 14px; color: var(--ed-body); font-style: italic; margin-top: 14px; }
+.ed-alert--info { background: #EAF6FC; border: 1px solid var(--ed-border); color: var(--ed-primary-dark); }
+
+/* Grelha de cartões (service.html): títulos longos e cartões de clientes/parceiros */
+.trucker__feature-area-home-2 .trucker__feature-inner .trucker__feature-items { height: 100%; }
+.trucker__feature-area-home-2 .trucker__feature-items .trucker__feature-icons-btn-wrapper { gap: 16px; min-height: 108px; }
+.trucker__feature-area-home-2 .trucker__feature-item-title { line-height: 1.3; }
+.ed-org-card__logo { display: flex; align-items: center; min-height: 70px; }
+.ed-org-card__logo img { max-height: 70px; max-width: 170px; width: auto; height: auto; object-fit: contain; }
+.ed-org-card__mark { width: 70px; height: 70px; border-radius: 50%; background: rgba(var(--ed-primary-rgb), .1); color: var(--ed-primary); font-family: var(--ed-font-heading); font-weight: 700; font-size: 19px; display: flex; align-items: center; justify-content: center; letter-spacing: .5px; }
+.ed-org-card__meta { list-style: none; padding: 0; margin: 22px 0 0; }
+.ed-org-card__meta li { display: flex; gap: 10px; align-items: baseline; line-height: 1.5; }
+.ed-org-card__meta li + li { margin-top: 6px; }
+.ed-org-card__meta i { color: var(--ed-primary); width: 18px; flex-shrink: 0; }
+.ed-org-card .trucker__feature-item-discriptiions { margin-top: 16px; }
+
+/* Detalhe (service-details / blog-details) */
+.ed-detail-cover { position: relative; margin: 0; }
+.ed-cover-img--detail { width: 100%; height: auto; aspect-ratio: 830 / 460; border-radius: 2px; display: block; }
+.trucker__fast-box-blog-details .trucker__fast-box-title { line-height: 1.2; }
+.trucker__fast-box-blog-details > .trucker__fast-box-title:first-child { margin-top: 0; }
+.trucker__second-box-blog-details > .trucker__third-box-title { margin-bottom: 26px; }
+.trucker__second-box-img-link-wrapper { align-items: flex-start; }
+.trucker__second-box-img { flex: 0 0 42%; position: relative; }
+.trucker__second-box-img a { display: block; position: relative; }
+.ed-cover-img--second { width: 100%; height: auto; aspect-ratio: 4 / 3.4; display: block; }
+@media (max-width: 1099px) { .trucker__second-box-img { margin-bottom: 24px; } }
+ul.trucker__second-box-link-inner { list-style: none; padding: 0; margin: 0; flex: 1; }
+.trucker__second-box-img-link-wrapper .trucker__second-box-link { display: flex; align-items: flex-start; line-height: 1.45; margin-bottom: 18px; }
+.trucker__second-box-img-link-wrapper .trucker__second-box-link .trucker__second-box-link-icon { flex-shrink: 0; top: 2px; }
+@media (min-width: 768px) { .ed-no-image ul.trucker__second-box-link-inner { column-count: 2; column-gap: 30px; } .ed-no-image .trucker__second-box-link { break-inside: avoid; } }
+.trucker__second-box-two-img-wrapper.ed-two-img { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.ed-two-img a { position: relative; display: block; }
+.ed-two-img img { width: 100% !important; }
+.ed-cover-img--pair { width: 100%; height: auto; aspect-ratio: 4 / 3; display: block; }
+@media (max-width: 439px) { .trucker__second-box-two-img-wrapper.ed-two-img { grid-template-columns: 1fr; } }
+.trucker__third-box-blog-details .trucker__third-box-wrapper + .trucker__third-box-wrapper { margin-top: 36px; }
+.ed-related-list { list-style: none; padding: 0; margin: 0; }
+.ed-related-list li + li { margin-top: 10px; }
+.ed-related-list a { color: var(--ed-dark); font-family: var(--ed-font-heading); font-weight: 500; font-size: 17px; }
+.ed-related-list a:hover { color: var(--ed-primary); }
+.ed-related-list i { color: var(--ed-primary); margin-right: 6px; }
+.ed-facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; }
+.ed-facts__row { padding: 14px 0; border-bottom: 1px solid #E3E3E3; }
+.ed-facts dt { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.ed-facts dd { margin: 0; padding-left: 34px; }
+.ed-facts dd a { color: var(--ed-primary); }
+@media (max-width: 575px) { .ed-facts { grid-template-columns: 1fr; } }
+
+/* Barra lateral */
+.trucker__main-sitebar .trucker__search-field form { position: relative; display: flex; align-items: stretch; }
+.trucker__main-sitebar .trucker__search-field input[type=text] { padding-right: 76px; }
+.trucker__main-sitebar .trucker__search-field button[type=submit] { right: 0; top: 0; bottom: 0; display: flex; align-items: center; }
+.trucker__main-sitebar .trucker__category-wrapper .trucker__category-text { padding-right: 26px; line-height: 1.4; border-color: #D5DBE0; }
+.trucker__main-sitebar .trucker__category-wrapper .trucker__category-text.is-active { color: var(--ed-primary); border-color: var(--ed-primary); }
+.trucker__main-sitebar .trucker__category-wrapper .trucker__category-text.is-active i { color: var(--ed-primary); }
+.ed-sitebar-cta { background: var(--ed-dark); border-radius: 4px; padding: 42px 32px; text-align: center; color: rgba(255, 255, 255, .8); position: relative; overflow: hidden; }
+.ed-sitebar-cta::before { content: ""; position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; border-radius: 50%; background: rgba(var(--ed-primary-rgb), .25); }
+.ed-sitebar-cta > * { position: relative; }
+.ed-sitebar-cta h2 { margin: 18px 0 12px; line-height: 1.3; }
+.ed-sitebar-cta p { margin-bottom: 26px; line-height: 1.6; }
+.ed-sitebar-cta__icon { width: 74px; height: 74px; border-radius: 50%; background: var(--ed-primary); color: #fff; font-size: 30px; display: inline-flex; align-items: center; justify-content: center; }
+.ed-sitebar-cta__phone { display: block; margin-top: 20px; color: #fff; font-family: var(--ed-font-heading); font-weight: 600; font-size: 18px; }
+.ed-sitebar-cta__phone:hover { color: var(--ed-primary-soft); }
+.ed-sitebar-cta__phone i { color: var(--ed-primary-soft); margin-right: 6px; }
+
+/* Lista (blog-standard): projectos e pesquisa */
+.trucker__img-blog-standard-wrapper a { display: block; }
+.trucker__blog-standard-meta-wrapper { flex-wrap: wrap; }
+.ed-empty-box { background: var(--ed-surface); border-radius: 4px; padding: 50px 40px; }
+.ed-empty-box .trucker__fast-box-title { margin-top: 18px; }
+.ed-empty-box__icon { font-size: 46px; color: var(--ed-primary); line-height: 1; }
+.ed-pagination { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 50px; }
+.ed-pagination__item { min-width: 48px; height: 48px; padding: 0 10px; border-radius: 50%; border: 1px solid #DDD; display: inline-flex; align-items: center; justify-content: center; color: var(--ed-dark); font-family: var(--ed-font-heading); font-weight: 600; transition: all .3s ease; }
+a.ed-pagination__item:hover { border-color: var(--ed-primary); color: var(--ed-primary); }
+.ed-pagination__item.is-active { background: var(--ed-primary); border-color: var(--ed-primary); color: #fff; }
+.ed-pagination__item.is-disabled { opacity: .45; }
+.ed-search-form { display: flex; gap: 14px; }
+.ed-search-form input { flex: 1; min-width: 0; border: 1px solid var(--ed-primary); border-radius: 5px; padding: 14px 20px; }
+.ed-search-form button { border: 0; white-space: nowrap; }
+@media (max-width: 575px) { .ed-search-form { flex-direction: column; } }
+.ed-search-summary { margin: 26px 0 10px; }
+.ed-search-result { display: flex; gap: 26px; align-items: flex-start; padding: 26px 0; border-bottom: 1px solid #E3E3E3; }
+.ed-search-result__img { flex: 0 0 200px; }
+.ed-search-result__img img { width: 200px; height: 140px; border-radius: 2px; }
+.ed-search-result h2 { margin: 8px 0 8px; line-height: 1.3; }
+@media (max-width: 575px) { .ed-search-result { flex-direction: column; gap: 14px; } .ed-search-result__img, .ed-search-result__img img { width: 100%; height: auto; aspect-ratio: 10 / 7; } }
+
+/* Formulários das páginas Contactos / Solicitar proposta */
+.trucker__contact-form-area .trucker__contact-form-inner { max-width: 1000px; margin-left: auto; margin-right: auto; }
+.trucker__contact-form-area .trucker__contact-form-inner .trucker__input-flexing { align-items: flex-start; }
+.trucker__contact-form-area .trucker__contact-form-inner .trucker__input-textarea { margin-bottom: 24px; }
+.trucker__contact-form-area .trucker__contact-form-inner textarea { min-height: 160px; }
+.trucker__contact-form-area .trucker__contact-form-inner select { width: 100%; background-color: #fff; border-radius: 5px; border: 1px solid #DDD; padding: 15.5px 17px; color: var(--ed-dark); font-family: var(--ed-font-heading); transition: border-color .4s; }
+.trucker__contact-form-area .trucker__contact-form-inner select:focus { border-color: var(--ed-primary); }
+.trucker__contact-form-area .trucker__contact-form-inner .ed-upload input[type=file] { border: 2px dashed var(--ed-border); padding: 18px; }
+.trucker__contact-form-area .trucker__contact-form-inner .trucker__input-form-submit { margin-top: 10px; }
+.trucker__contact-form-area .ed-alert { margin-bottom: 30px; }
+.has-error > select { border-color: var(--ed-accent) !important; }
+.ed-field-help { display: block; margin-top: 6px; font-size: 14px; color: var(--ed-body); }
+.ed-optional { font-weight: 400; color: var(--ed-body); font-size: 15px; }
+.ed-form-aside-contact { text-align: center; margin-top: 34px; color: var(--ed-body); }
+.ed-form-aside-contact a { color: var(--ed-primary); font-weight: 600; }
+.trucker__all-contact-item address { font-style: normal; }
+.trucker__all-contact-item .trucker__contact-text { word-break: break-word; }
+.ed-steps { list-style: none; padding: 0; margin: 50px auto 0; max-width: 1000px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: left; }
+.ed-steps__item { background: #fff; border-radius: 4px; box-shadow: 0 0 40px rgba(0, 0, 0, .06); padding: 30px 26px; position: relative; }
+.ed-steps__icon { width: 58px; height: 58px; border-radius: 50%; background: rgba(var(--ed-primary-rgb), .1); color: var(--ed-primary); font-size: 24px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+.ed-steps__num { position: absolute; right: 24px; top: 22px; font-family: var(--ed-font-heading); font-weight: 700; font-size: 40px; line-height: 1; color: rgba(var(--ed-primary-rgb), .14); }
+.ed-steps__item h3 { margin-bottom: 8px; }
+.ed-steps__item p { line-height: 1.6; margin: 0; }
+@media (max-width: 767px) { .ed-steps { grid-template-columns: 1fr; margin-top: 36px; } }
+
+/* 404 */
+.ed-404-code { font-family: var(--ed-font-heading); font-weight: 700; font-size: 200px; line-height: 1; margin: 0; color: var(--ed-primary); letter-spacing: 6px; text-shadow: 10px 10px 0 rgba(var(--ed-primary-rgb), .12); }
+@media (max-width: 575px) { .ed-404-code { font-size: 120px; } }
+.trucker__404-area .trucker__404-text-content.ed-404-text { padding-top: 40px; }
+.trucker__404-area .trucker__404-text-content .trucker__input-wrapper input { min-width: 280px; }
+.ed-404-links { margin-top: 30px; color: var(--ed-body); }
+.ed-404-links a { color: var(--ed-primary); font-weight: 600; }
+/* Cartões de contacto: textos reais com comprimentos diferentes — colunas iguais, alinhadas pelo topo */
+.trucker__all-contact-area .trucker__all-contact-wrapper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; align-items: start; }
+.trucker__all-contact-area .trucker__all-contact-wrapper .trucker__all-contact-item img { width: 120px; height: 120px; display: block; }
+.trucker__all-contact-area .trucker__all-contact-wrapper .trucker__all-contact-item .trucker__contact-text-adress { line-height: 30px; display: block; }
+@media (max-width: 1199px) { .trucker__all-contact-area .trucker__all-contact-wrapper { grid-template-columns: repeat(2, 1fr); row-gap: 40px; } }
+@media (max-width: 575px) { .trucker__all-contact-area .trucker__all-contact-wrapper { grid-template-columns: 1fr; } }
+.ed-text-link { color: var(--ed-primary); font-weight: 600; text-decoration: underline; }
+
+/* ==========================================================================
+   Identidade: vermelho como cor secundária de destaque
+   --------------------------------------------------------------------------
+   O template original usa uma só cor; o build converteu-a toda para azul
+   (--ed-primary). Aqui o vermelho volta apenas aos acentos, através das
+   variáveis de papel definidas em :root (--ed-cta-hover, --ed-line, …).
+   Só cores: sem alterações de estrutura, espaçamentos, dimensões ou animações.
+   ========================================================================== */
+
+/* 1. Botões de chamada para acção */
+.trucker__btn-style-1 { background-color: var(--ed-cta-bg); }
+.trucker__btn-style-1:hover, .trucker__btn-style-1:focus-visible { background-color: var(--ed-cta-hover); color: var(--ed-white); }
+.trucker__header-area-home-1 .trucker__header-btn .trucker__btn-style-1 { background: var(--ed-cta-highlight); }
+.trucker__header-area-home-1 .trucker__header-btn .trucker__btn-style-1:hover,
+.trucker__header-area-home-1 .trucker__header-btn .trucker__btn-style-1:focus-visible { background: var(--ed-dark); }
+.trucker__feature-area-home-2 .trucker__feature-inner .trucker__feature-items .trucker__feature-icons-btn-wrapper .trucker__feature-btn:hover { background-color: var(--ed-cta-hover); }
+.trucker__pricing-area-home-1 .trucker__pricing-inner .trucker__pricing-itme .trucker__pricing-btn .trucker__item-order-btn:hover { background-color: var(--ed-cta-hover); }
+.trucker__main-sitebar .trucker__search-field button[type=submit]:hover,
+.trucker__mobile-menu-search button[type=submit]:hover { background-color: var(--ed-cta-hover); }
+
+/* 2. Hover de links */
+.trucker__header-area-home-1 .trucker__header-menu .trucker__menu-wrapper .trucker__menu__inner .trucker__menu li a:hover,
+.trucker__header-area-home-1 .trucker__header-menu .trucker__menu-wrapper .trucker__menu__inner .trucker__menu li .trucker__sub-menu li a:hover,
+.trucker__header-area-home-1 .trucker__header-menu .trucker__menu-wrapper .trucker__menu__inner .trucker__menu li:hover .trucker__submenu-open-here,
+.trucker__header-area-home-1 .trucker__header-topbar .trucker__header-wrapper .trucker__topbar-left .trucker__header-topbar-info:hover,
+.trucker__header-area-home-1 .trucker__menu-wrapper .trucker__header-menu-right .trucker-search-mobile-menu-btn .trucker__search-icon:hover,
+.trucker__hero-area.trucker__breadcrumb-area .trucker__breadcrumb-wrapper .trucker__breadcrumb-menu a:hover,
+.trucker__main-sitebar .trucker__category-wrapper .trucker__category-text:hover,
+.trucker__main-sitebar .trucker__category-wrapper .trucker__category-text:hover i,
+.trucker__all-contact-area .trucker__all-contact-wrapper .trucker__all-contact-item .trucker__contact-text:hover,
+.trucker__work-system-home-1 .trucker__work-system-inner .trucker__work-system-item:hover .trucker__work-system-title a,
+.trucker__blog-area-home-1 .trucker__blog-inner .trucker__blog-info-box .trucker__blog-title a:hover,
+.trucker__faq-style-1 .trucker__faq-item:hover h3, .trucker__faq-style-1 .trucker__faq-item:hover svg,
+.trucker__nav-link:hover, .trucker__submenu-link:hover,
+.mobile-menu-contact-info .trucker__header-topbar-info:hover,
+.ed-link-inherit:hover, .ed-link-inherit:focus-visible,
+.ed-related-list a:hover, .ed-prose a:hover, .ed-text-link:hover, .ed-404-links a:hover,
+.ed-form-aside-contact a:hover, .ed-facts dd a:hover { color: var(--ed-link-hover); }
+.trucker__header-area-home-1 .trucker__header-menu .trucker__menu-wrapper .trucker__menu__inner .trucker__menu li:hover .trucker__submenu-open-here::before,
+.trucker__nav-link:hover .trucker__toggle-btn::after, .trucker__nav-link:hover .trucker__toggle-btn::before { background-color: var(--ed-link-hover); }
+.trucker__main-sitebar .trucker__category-wrapper .trucker__category-text:hover { border-color: var(--ed-link-hover); }
+.trucker__main-sitebar .trucker__sitebar-tags-wrapper .trucker__sitebar-tag-inner a:hover { background-color: var(--ed-link-hover); }
+a.ed-pagination__item:hover { border-color: var(--ed-link-hover); color: var(--ed-link-hover); }
+.mobile-menu-social-media a:hover, .trucker__slider-arrow-testimonial-home-2 .trucker__slider-testimonial-btn:hover { background-color: var(--ed-link-hover); }
+
+/* 3. Títulos de secção: pequeno traço azul/vermelho por baixo do texto superior (posição absoluta, sem mexer no espaçamento) */
+.trucker__title-wrapper .trucker__sub-titel { position: relative; }
+.trucker__title-wrapper .trucker__sub-titel::after { content: ""; position: absolute; left: 0; bottom: -12px; width: 44px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--ed-primary) 0 55%, var(--ed-title-accent) 55% 100%); }
+.trucker__title-wrapper .trucker__sub-titel.trucker__align-center::after { left: 50%; transform: translateX(-50%); }
+@media (max-width: 767px) { .trucker__title-wrapper .trucker__sub-titel::after { bottom: -9px; } }
+
+/* 4. Ícones e decoração dos cartões de serviços */
+.trucker__feature-icon .ed-fa-icon { color: var(--ed-card-accent); }
+.trucker__transport-system-home-1 .trucker__transport-system-inner .trucker__transport-system-item:hover .trucker__transport-system-item-text-box .trucker__transport-system-icon .ed-fa-icon { color: var(--ed-card-accent); }
+.trucker__transport-system-home-1 .trucker__transport-system-inner .trucker__transport-system-item:hover .trucker__transport-system-item-text-box .trucker__transport-system-icon svg path { fill: var(--ed-card-accent); }
+.trucker__work-system-home-1 .trucker__work-system-inner .trucker__work-system-item:hover .trucker__work-system-icon-box { background-color: var(--ed-card-accent); }
+.ed-org-card:nth-child(even) .ed-org-card__mark { background: rgba(var(--ed-accent-rgb), .08); color: var(--ed-card-accent); }
+
+/* 5. Linhas, separadores e pequenos detalhes gráficos */
+.trucker__blog-details-under-line-title::after,
+.trucker__map-area-home-1 .trucker__map-wrapper .trucker__office-location-text-inner .trucker__office-location-item .trucker__office-location-title::after,
+.trucker__blog-starndard-quets-wrapper .trucker__blog-standard-quets-writer-name .trucker__blog-standard-quets-name-line,
+.trucker__header-area-home-1 .trucker__header-menu .trucker__menu-wrapper .trucker__menu__inner .trucker__menu li .trucker__sub-menu::before { background-color: var(--ed-line); }
+.trucker__hero-area.trucker__breadcrumb-area .trucker__breadcrumb-wrapper .trucker__breadcrumb-menu .trucker__breadcrumb-icon { color: var(--ed-line); }
+.ed-prose blockquote { border-left-color: var(--ed-line); }
+.ed-updated i, .ed-sitebar-cta__phone i { color: var(--ed-line); }
+
+/* 6. Indicadores numéricos e sliders */
+.ed-hero-dots button[aria-current="true"] { background: var(--ed-indicator); border-color: var(--ed-indicator); }
+.trucker__delivary-bullet-point .swiper-pagination-bullet.swiper-pagination-bullet-active { background-color: var(--ed-indicator); }
+.trucker__counter-area-home-1 .trucker__counter-item-number { color: var(--ed-indicator); }
+.ed-steps__num { color: rgba(var(--ed-accent-rgb), .18); }
+
+/* 7. Navegação: item activo em azul com um traço vermelho (sublinhado em fundo, sem pseudo-elementos nem espaçamento novo) */
+.trucker__header-area-home-1 .trucker__menu > li.ed-current > a { background: linear-gradient(var(--ed-nav-active), var(--ed-nav-active)) no-repeat left calc(100% - 2px) / 100% 2px; }
+.trucker__main-sitebar .trucker__category-wrapper .trucker__category-text.is-active { border-color: var(--ed-nav-active); }
+
+/* 8. Rodapé */
+.trucker__footer-area-home-2 .trucker__footer-wrapper .trucker__footer-menu-wrapper .trucker__footer-menu-list li a svg path { fill: var(--ed-footer-accent); }
+.trucker__footer-area-home-2 .trucker__footer-wrapper .trucker__footer-menu-wrapper .trucker__footer-menu-list li a:hover,
+.trucker__footer-area-home-2 .trucker__footer-copyright-text-wrapper .trucker__footer-copyright-menu a:hover,
+.trucker__footer-area-home-2 .trucker__footer-wrapper .trucker__footer-newslatter .trucker__footer-newslatter-wrapper button:hover,
+.trucker__footer-area-home-2 .trucker__footer-wrapper .trucker__footer-newslatter .trucker__footer-newslatter-wrapper .trucker__footer-newslatter-icons a:hover,
+.trucker__footer-logo .trucker__footer-email-phone .trucker__footer-email-phone-text .trucker__footer-phone-text:hover { color: var(--ed-footer-accent); }
+.trucker__footer-area-home-2 .trucker__footer-copyright-text-wrapper .trucker__footer-copyright-text .trucker__copyright-text-highlight { color: var(--ed-footer-accent); }
+.trucker__footer-area-home-2 .trucker__footer-copyright-text-wrapper .trucker__footer-copyright-icons a:hover { background-color: var(--ed-footer-accent); }
+.trucker__footer-area-home-2 .trucker__footer-wrapper .trucker__footer-menu-wrapper .trucker__footer-menu-title,
+.trucker__footer-area-home-2 .trucker__footer-wrapper .trucker__footer-newslatter .trucker__footer-newlatter-title { position: relative; }
+.trucker__footer-area-home-2 .trucker__footer-wrapper .trucker__footer-menu-wrapper .trucker__footer-menu-title::after,
+.trucker__footer-area-home-2 .trucker__footer-wrapper .trucker__footer-newslatter .trucker__footer-newlatter-title::after { content: ""; position: absolute; left: 0; bottom: -8px; width: 34px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--ed-primary) 0 55%, var(--ed-footer-accent) 55% 100%); }
+
+/* ==========================================================================
+   Comunicação: Notícias e Galeria
+   ========================================================================== */
+/* Último item do menu com submenu: reserva o espaço do «+» (pseudo-elemento absoluto) antes da pesquisa */
+.trucker__header-area-home-1 .trucker__menu > li:last-child > a.trucker__submenu-open-here { margin-right: 22px; }
+
+/* Barra lateral: notícias recentes (título + data) */
+.trucker__main-sitebar .trucker__category-wrapper .ed-sidebar-post { align-items: center; gap: 12px; }
+.ed-sidebar-post__date { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; }
+
+/* Grelha da galeria (estrutura Team): etiqueta sobre a fotografia, que está alinhada à direita */
+.ed-gallery-area .trucker__team-picture-wrapper { position: relative; }
+.ed-gallery-area .ed-illustrative-tag { left: auto; right: 12px; }
+.ed-gallery-hint { margin: 16px 0 28px; display: flex; align-items: center; gap: 8px; }
+.ed-empty-box--center { text-align: center; max-width: 760px; margin: 0 auto; }
